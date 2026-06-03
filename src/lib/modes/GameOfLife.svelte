@@ -6,8 +6,8 @@
   type Props = { onBack: () => void };
   let { onBack }: Props = $props();
 
-  const N = 100;
-  const CELL = 8;
+  const N = 96;
+  const CELL = 10;
 
   let grid: Uint8Array = new Uint8Array(N * N);
   let next: Uint8Array = new Uint8Array(N * N);
@@ -18,6 +18,7 @@
   let timer: number | null = null;
 
   function tick() {
+    // reuse starega grida ... 
     step(grid, next, N, N, LIFE);
     const tmp = grid;
     grid = next;
@@ -86,7 +87,7 @@
   });
 </script>
 
-<div class="canvas-page">
+<div class="canvas-page" style="width: {N * CELL + 24}px">
   <div class="page-header">
     <button class="button button-back" onclick={() => { stop(); onBack(); }}>← Nazaj</button>
     <h1>2D celični avtomat — Igra življenja</h1>
@@ -106,8 +107,8 @@
       <button class="button" onclick={clear}>Počisti</button>
       <label for="speed">Hitrost:</label>
       <input id="speed" type="range" min="1" max="60" bind:value={speed} />
-      <span class="muted">{speed} korakov/s</span>
-      <span class="muted">| pravilo B3/S23 | generacija {generation}</span>
+      <span class="muted"><span class="num" style="min-width: 2ch">{speed}</span> korakov/s</span>
+      <span class="muted">| pravilo B3/S23 | generacija <span class="num" style="min-width: 5ch">{generation}</span></span>
     </div>
     <div class="row">
       <span class="muted">Klikni / vleci po mreži, da postaviš celice (samo, ko ni v teku).</span>

@@ -11,7 +11,7 @@
   type Props = { onBack: () => void };
   let { onBack }: Props = $props();
 
-  const COLS = 161;
+  const COLS = 160;
   const ROWS = 120;
   const CELL = 6;
 
@@ -125,7 +125,7 @@
   reset();
 </script>
 
-<div class="canvas-page">
+<div class="canvas-page" style="width: {COLS * CELL + 24}px">
   <div class="page-header">
     <button class="button button-back" onclick={() => { stop(); onBack(); }}>← Nazaj</button>
     <h1>1D celični avtomat (Wolfram)</h1>
@@ -144,7 +144,7 @@
         oninput={() => { rule = Math.min(255, Math.max(0, rule | 0)); }}
       />
       <span class="binary">{binary}</span>
-      <span class="muted">trenutna vrstica {currentRow + 1}/{ROWS}</span>
+      <span class="muted">trenutna vrstica <span class="num" style="min-width: 3ch">{currentRow + 1}</span>/{ROWS}</span>
     </div>
     <div class="row">
       <button
@@ -157,7 +157,7 @@
       <button class="button" onclick={reset}>Ponastavi</button>
       <label for="speed">Hitrost:</label>
       <input id="speed" type="range" min="1" max="120" bind:value={speed} />
-      <span class="muted">{speed} korakov/s</span>
+      <span class="muted"><span class="num" style="min-width: 3ch">{speed}</span> korakov/s</span>
     </div>
     <div class="row">
       <span class="muted">Klikni v zgornjo vrstico za dodatne začetne celice (samo, ko ni v teku).</span>

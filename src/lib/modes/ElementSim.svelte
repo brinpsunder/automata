@@ -13,8 +13,8 @@
   type Props = { onBack: () => void };
   let { onBack }: Props = $props();
 
-  const N = 120;
-  const CELL = 7;
+  const N = 96;
+  const CELL = 10;
   const CAVE_STEPS = 15;
 
   type Phase = 'generating' | 'ready';
@@ -157,7 +157,7 @@
   ];
 </script>
 
-<div class="canvas-page">
+<div class="canvas-page" style="width: {N * CELL + 24}px">
   <div class="page-header">
     <button class="button button-back" onclick={() => { cleanup(); onBack(); }}>← Nazaj</button>
     <h1>Simulacija elementov v jami</h1>
@@ -168,7 +168,7 @@
     {#if phase === 'generating'}
       <div class="row">
         <strong>Generiram jamo…</strong>
-        <span class="muted">korak {caveStep}/{CAVE_STEPS} (pravilo B678/S2345678)</span>
+        <span class="muted">korak <span class="num" style="min-width: 2ch">{caveStep}</span>/{CAVE_STEPS} (pravilo B678/S2345678)</span>
         <button class="button" onclick={finishCaveGeneration}>Preskoči animacijo</button>
       </div>
     {:else}
@@ -184,11 +184,11 @@
         <button class="button" onclick={regenerateCave}>Nova jama</button>
         <label for="speed">Hitrost:</label>
         <input id="speed" type="range" min="1" max="60" bind:value={speed} />
-        <span class="muted">{speed} korakov/s</span>
+        <span class="muted"><span class="num" style="min-width: 2ch">{speed}</span> korakov/s</span>
         <label for="brush">Velikost čopiča:</label>
         <input id="brush" type="range" min="0" max="6" bind:value={brush} />
-        <span class="muted">{brush}</span>
-        <span class="muted">| generacija {generation}</span>
+        <span class="muted"><span class="num" style="min-width: 1ch">{brush}</span></span>
+        <span class="muted">| generacija <span class="num" style="min-width: 5ch">{generation}</span></span>
       </div>
       <div class="row">
         <span class="muted">Element:</span>

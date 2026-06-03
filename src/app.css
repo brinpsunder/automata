@@ -35,10 +35,10 @@ body {
   padding: 2rem 1.5rem;
 }
 
-/* Mode pages: shrink-wrap to the widest child (the canvas-stage) so the card/header
-   align flush with the stage's edges instead of stretching to viewport. */
+/* Mode pages: width is set inline per mode to (canvas + stage padding), so the
+   card/header match the canvas-stage edges and the toolbar wraps when it
+   exceeds the canvas width (instead of expanding the page beyond the canvas). */
 .canvas-page {
-  width: fit-content;
   max-width: calc(100vw - 3rem);
   margin: 1.5rem auto;
   padding: 0;
@@ -314,4 +314,12 @@ input[type="range"]:active::-moz-range-thumb {
 .muted {
   color: var(--muted-color);
   font-size: 0.85rem;
+}
+
+/* Locked-width container for dynamic numbers so the row doesn't jitter when the
+   counter grows from 9 to 10, 99 to 100, etc. Set min-width per-instance. */
+.num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
