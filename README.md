@@ -1,8 +1,9 @@
 # Cellular Automata
 
-Coursework for *Intelligent Systems* at the University of Maribor. The app is
-built with Svelte 5 + TypeScript + Vite and renders every cell through HTML
-Canvas 2D.
+![Element simulation demo](docs/simulation.gif)
+
+Built with Svelte 5 + TypeScript + Vite. Every cell is rendered directly through
+HTML Canvas 2D — no drawing libraries, just pixel buffers scaled with `drawImage`.
 
 For a detailed technical walk-through of the code see
 [code_explanation.md](../code_explanation.md) (in the parent
