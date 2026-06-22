@@ -5,9 +5,7 @@
 Built with Svelte 5 + TypeScript + Vite. Every cell is rendered directly through
 HTML Canvas 2D — no drawing libraries, just pixel buffers scaled with `drawImage`.
 
-For a detailed technical walk-through of the code see
-[code_explanation.md](../code_explanation.md) (in the parent
-`automata_new/` directory). A Slovene version of this README is in
+A Slovene version of this README is in
 [README-SLO.md](README-SLO.md).
 
 ## The three modes
